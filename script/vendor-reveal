@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+src=node_modules/reveal.js
+dest=assets/reveal
+mkdir -p "$dest/theme/fonts"
+cp "$src/LICENSE" "$src/dist/reveal.js" "$src/dist/reset.css" "$src/dist/reveal.css" "$dest/"
+cp "$src/dist/theme/moon.css" "$dest/theme/"
+cp -R "$src/dist/theme/fonts/league-gothic" "$dest/theme/fonts/"
+cp "$src/plugin/highlight/monokai.css" "$dest/"
+for plugin in markdown highlight notes; do
+  cp "$src/plugin/$plugin/$plugin.js" "$dest/"
+done
